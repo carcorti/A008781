@@ -4,6 +4,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The spectrum of cubic adjacent sums on a circle and OEIS A008781},
+  pdfauthor={Carlo Corti},pdfsubject={Combinatorics and computational enumeration},
+  pdfkeywords={OEIS, A008781, circular permutations, dynamic programming}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -754,12 +757,12 @@ is whether one can bound the last lower gap uniformly as a function
 of $m$ without constructing the middle separately at each size.
 
 \section*{Data availability}
-The source code, table of values, membership records, computation log,
-verification programs and Lean proofs are held locally for the project repository and archive listed
-in the References. The GitHub address identifies the intended public
-repository. The Zenodo DOI is a placeholder to be replaced after the
-first publication on Zenodo when the author supplies the verified
-official locator. No public deposit is claimed here.
+The project repository on GitHub and the Zenodo archive \cite{project}
+provide the source code, table of values, membership records, computation
+log, verification programs and Lean proofs. The Zenodo DOI identifies
+the series of releases. Each archived release has its own DOI.
+The manuscript source and PDF accompany the reproducibility materials
+in the repository.
 
 \section*{AI use disclosure}
 In December 2026 OpenAI Codex assisted with the mathematics,
@@ -822,9 +825,9 @@ no.~3, 496--546. DOI \nolinkurl{10.1137/S0036144596297514}.
 
 \bibitem{project}
 C. Corti, \emph{The spectrum of cubic adjacent sums on a circle and OEIS A008781},
-Planned GitHub repository and Zenodo archive, 2026.
+GitHub repository and Zenodo archive (series DOI), 2026.
 \url{https://github.com/carcorti/A008781};
-\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+\url{https://doi.org/10.5281/zenodo.25745641}.
 
 \bibitem{lean}
 L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming

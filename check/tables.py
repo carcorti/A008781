@@ -5,7 +5,7 @@ import re
 import hashlib
 
 if not __debug__: raise RuntimeError('Assertions required')
-tex=Path('paper/A008781_v3.tex').read_text()
+tex=Path('paper/A008781.tex').read_text()
 print('TeX',hashlib.sha256(tex.encode()).hexdigest())
 rows=[list(map(int,re.findall(r'\d+',x))) for x in tex.splitlines() if re.match(r'^\d+ & ',x)]
 assert len(rows)==43 and all(len(r)==8 for r in rows[:32])

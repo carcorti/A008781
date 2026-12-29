@@ -1,6 +1,6 @@
 # A008781 · The spectrum of cubic adjacent sums on a circle
 
-Carlo Corti · [Manuscript source](paper/A008781_v3.tex) · [Counts](data/b008781.txt) · [Lower-search diagnostics](data/a008781.txt)
+Carlo Corti · [Paper (PDF)](paper/A008781.pdf) · [TeX source](paper/A008781.tex) · [Counts](data/b008781.txt) · [Lower-search diagnostics](data/a008781.txt)
 
 Arrange the labels 0 through n-1 once each around a circle. Cube the sum of each adjacent pair, including the closing pair, and add. **a(n) counts distinct totals**, regardless of multiplicity. For n=1 the sum is zero. For n=2 both edges use the same pair.
 
@@ -14,7 +14,7 @@ Run from the root of a clean copy on 64-bit Linux with GCC, GNU Make, Python 3.1
 python3 -IB verify.py
 ```
 
-This checks the file inventory and SHA-256 manifest, builds the serial C17 program in temporary storage with the supplied Makefile, runs its bounded self-test, and checks both manuscript tables, the 128 original records, telemetry and both data files. The expected last line is **A008781 verification PASS**. A nonzero exit indicates failure. Start from a fresh copy if a file is missing, altered or unexpected. Only the root Git metadata directory is ignored. Keep build products outside the source tree.
+This checks the file inventory and SHA-256 manifest, builds the serial C17 program in temporary storage with the supplied Makefile, runs its bounded self-test, and checks both manuscript tables, the 128 original records, telemetry and both data files. The expected last line is **A008781 verification PASS**. A nonzero exit indicates failure. Start from a fresh copy if a file is missing, altered or unexpected. The validator ignores only the root Git metadata directory. The tracked `.gitignore` keeps common local build products out of Git. Keep build products outside the source tree.
 
 For the additional mathematical checks and a fresh computation through 18, run
 
@@ -79,13 +79,14 @@ The following full-range diagnostics reuse the C middle routine and the frontier
 
 ## Paper and formal checks
 
-The single TeX source contains its bibliography and tables. Use pdfLaTeX with the LaTeX base, recommended and extra packages and T1 fonts (tested with TeX Live 2023). No external figures or BibTeX run are needed. Check references without creating a PDF as follows.
+The single TeX source contains its bibliography and tables. Use pdfLaTeX with the LaTeX base, recommended and extra packages and T1 fonts (tested with TeX Live 2023). No external figures or BibTeX run are needed. Rebuild the [paper](paper/A008781.pdf) in a temporary directory with the commands below. The distributed PDF is checksummed. Build dates and toolchain differences can change the bytes of a rebuilt copy.
 
 ```sh
 d=$(mktemp -d)
 for i in 1 2 3; do
-  pdflatex -draftmode -interaction=nonstopmode -halt-on-error -output-directory="$d" paper/A008781_v3.tex || exit 1
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$d" paper/A008781.tex || exit 1
 done
+printf '%s\n' "$d/A008781.pdf"
 ```
 
 Install the Lean toolchain specified by `formal/tool.txt` using elan. With that toolchain installed, run
@@ -98,6 +99,8 @@ Lean 4.36.0 and its standard library check eight arithmetic theorems. The axiom 
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) for Carlo Corti's software and article citations. The intended repository is https://github.com/carcorti/A008781. Version v1.0 and the release date are provisional. The draft locator `https://doi.org/10.5281/zenodo.xxxxxxxx` is a placeholder pending the official Zenodo DOI. No public deposit is asserted.
+See [CITATION.cff](CITATION.cff) for Carlo Corti's software and article citations. [GitHub repository](https://github.com/carcorti/A008781) · [Release v1.0.1](https://github.com/carcorti/A008781/releases/tag/v1.0.1) · [Zenodo series DOI](https://doi.org/10.5281/zenodo.25745641)
+
+The DOI identifies all releases. For reproducibility, cite the specific release used and its version DOI from Zenodo.
 
 The author's [LICENSE](LICENSE) is MIT + NO CLAUDE (MITNC-1.0, LicenseRef-MITNC-1.0). Consult its full terms, including exclusions. Third-party references are cited in the paper and remain with their respective rights holders.
