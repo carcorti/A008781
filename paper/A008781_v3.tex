@@ -1,0 +1,875 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\supp}{\mathcal U}
+\newcommand{\deficits}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2em}
+\title{The spectrum of cubic adjacent sums on a circle\\and OEIS A008781}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Arrange the integers $0,\ldots,n-1$ on a circle, cube the sum on each
+adjacent pair, and add. How many different totals occur?
+After an affine normalization, we express the excess above the minimum
+as a sum of nonnegative edge and cut contributions.
+For $n\ge5$ the first two positive excesses are $n-2$ and $n$.
+At the other end, insertion of the largest label gives a stability
+theorem for every fixed deficit. In particular, for $n\ge12$ exactly
+five of the deficits from $0$ to $1999$ are absent.
+We combine an exhaustive search near the minimum with dynamic programming over
+restricted permutations in the middle. The computation gives
+113 further terms of A008781 relative to the table through $n=15$,
+ending at $a(128)=44\,344\,925$. We describe the finite checks
+and the arithmetic lemmas verified in Lean.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05A15. Secondary 05C45, 05A05, 90C39.
+
+\smallskip
+\noindent\textbf{Key words and phrases.}
+Circular permutations, Hamiltonian cycles, attainable weights,
+dynamic programming, OEIS A008781.
+
+\section{A counting problem on a circle}
+
+For $n\ge1$ put $m=n-1$. Given a permutation $p_0,\ldots,p_m$ of
+$0,\ldots,m$, set $p_{m+1}=p_0$ and write
+\[
+ S(p)=\sum_{i=0}^{m}(p_i+p_{i+1})^3,\qquad
+ a(n)=\abs{\{S(p):p\text{ is such a permutation}\}}.
+\]
+We count each total once, regardless of how many arrangements give it.
+For $n=1$ the only summand is zero. For $n=2$ the same unordered
+pair occurs twice. Graph arguments below use $n\ge3$.
+
+This is the case $v(3,2,n)$ of Brown's dartboard family \cite{brown}.
+The choice of the smallest label matters. Translating all labels by $j$
+adds $6j\sum_i(p_i+p_{i+1})^2$ and an arrangement-independent constant
+to $S$. We use labels starting at zero throughout.
+
+The entry A008781, contributed by Olivier G\'erard \cite{oeis},
+records a correction by Naohiro Nomoto (2001), additional terms from
+Vit Planocka (2002), $a(12)$ from Alois P.~Heinz (2013) and
+$a(13),a(14),a(15)$ from Sean A.~Irvine (2018).
+The table consulted on 28 December 2026 ends with $a(15)=7313$.
+The programs by R.~J.~Mathar and Jean-Fran\c{c}ois Alcover in the entry
+and Irvine's Java implementation (which fixes the largest label) \cite{irvine} illustrate enumeration
+with one label fixed. Even after identifying reversals this leaves
+$127!/2$ arrangements at $n=128$.
+
+The reason a different calculation is possible is visible in the
+last row of our computation. After normalization there are $44\,346\,877$
+integers between the extremes, but only $1952$ missing values.
+Of these, $1947$ lie near the minimum and five near the maximum.
+Enumeration at six labels and subsequent deletion prove the upper exclusions. We search exhaustively
+only where lower exclusions might occur. For the long intervening
+interval, it suffices to establish existence for each integer.
+The lower construction starts at $m=4$, the insertion recurrence
+at $m=3$, and the two upper certificates at $m=5$ and $11$.
+The three-interval calculation begins at $n=16$.
+
+\paragraph{The quadratic predecessor.}
+For squared adjacent sums, OEIS A007773 \cite{square}, Montgomery
+\cite[eqs.~(2)--(3)]{mont} reduces the problem
+to adjacent products. He maximizes their sum by inserting each new
+label at the largest pair \cite[eqs.~(5)--(7)]{mont}. His proposed
+minimum and the orders attaining that value appear in
+\cite[eqs.~(8)--(10)]{mont}. These orders agree
+up to orientation with the order $A$ below. Minimality and the
+absence of gaps for $n\ge7$ remain conjectural in that note
+\cite[discussion following (10) and eq.~(11)]{mont}.
+Brown \cite{brown} credits H.~Montgomery, A.~M.~Odlyzko and
+B.~Poonen with the subsequent count
+$(n^3-16n+\epsilon_n)/6$ for $n>6$, where $\epsilon_n$ is $27$
+for odd $n$ and $30$ for even $n$.
+We use neither the count nor a gaplessness assumption.
+For cubes, the loss from a suboptimal insertion grows with the
+label, and gaps persist even at the upper end.
+
+\section{Normalization and the lower endpoint}\label{sec:lower}
+
+Write $T=nm/2$, $h=\lfloor m/2\rfloor$, and
+\[
+ w(x,y)=\frac{xy(x+y)}2,\qquad U(p)=\sum_i w(p_i,p_{i+1}),
+ \qquad \supp_n=\{U(p):p\text{ as above}\}.
+\]
+The product $xy(x+y)$ is even. Each vertex occurs in two summands,
+so expansion and $\sum_{x=0}^m x^3=T^2$ give
+\begin{equation}\label{eq:norm}
+ S(p)=2T^2+6U(p),\qquad a(n)=\abs{\supp_n}.
+\end{equation}
+Rotating zero to the first position and deleting it leaves exactly
+the weight of a path on $1,\ldots,m$ with free endpoints.
+Conversely every such path can be closed through zero.
+We use the cycle for the proofs and either representation for counting.
+
+\subsection{Folding the labels}
+
+Let $f(x)=\min(x,m-x)$. For an edge $e=\{x,y\}$ put
+\[
+ d_e=x+y-m,\qquad c_e=\abs{f(x)-f(y)},\qquad
+ B_e=3m(d_e^2-c_e)+d_e^3-d_e .
+\]
+For $0\le i<h$ let $C_i$ count edges crossing between
+$\{x:f(x)\le i\}$ and its complement. Define $L$ by
+\begin{equation}\label{eq:L}
+ 6L=nm^3+6mh-2T^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:charge}
+Every cycle satisfies
+\begin{equation}\label{eq:charge}
+ 6(U-L)=\sum_e B_e+3m\sum_{i=0}^{h-1}(C_i-2).
+\end{equation}
+Every contribution on the right is nonnegative. Each $B_e$ is
+divisible by three, and every $C_i$ is even.
+\end{lemma}
+\begin{proof}
+The deviations sum to $2T-nm=0$. On a single edge we have
+\[
+ (m+d)^3-m^3-(3m^2+1)d=B+3mc.
+\]
+An edge crosses precisely $c$ of these cuts. Summing and
+using \eqref{eq:norm} proves \eqref{eq:charge}. Both sides of each
+cut are nonempty. The cycle enters and leaves each side equally
+often and at least once.
+
+Since $f(y)=f(m-y)$ and $f$ is $1$-Lipschitz, $c\le |d|$.
+For $t=|d|\le m$ we obtain
+\begin{equation}\label{eq:bound}
+ B\ge 3m(t^2-t)-(t^3-t)=t(t-1)(3m-t-1)\ge0 .
+\end{equation}
+Divisibility follows from $3\mid d^3-d$.
+\end{proof}
+
+\begin{proposition}\label{prop:min}
+The minimum of $\supp_n$ is $L$. For $m\ge2$ its cycle is
+unique up to rotation and reversal.
+\end{proposition}
+\begin{proof}
+Assume $m\ge2$. Starting at zero, visit one vertex at each level $i=1,\ldots,h$,
+choosing $m-i$ for odd $i$ and $i$ for even $i$.
+Next visit the levels $\lfloor(m-1)/2\rfloor,\ldots,1$ in descending
+order, choosing $i$ for odd $i$ and $m-i$ for even $i$.
+Finish with $m$ and close to zero. Denote the list after zero by $A$.
+Each two-element level contributes both labels. The singleton at the
+top for even $m$ occurs only on the ascent. Each edge between levels
+has $|d|=c=1$ and each edge within a level joins complements.
+Thus all $B_e$ vanish and every cut has two crossings.
+
+For distinct labels $|d|=1$ implies $c=1$, since $c\le1$ and
+distinct labels at the same level are complements. Conversely,
+equality requires $|d|\le1$ by \eqref{eq:bound}.
+Between levels $i$ and $i+1$ precisely two edges satisfy this condition,
+\[
+ \{i,m-i-1\},\qquad \{m-i,i+1\}.
+\]
+Indeed the two same-side choices give $|d|=m-2i-1\ge2$
+unless the upper level is a singleton, when they duplicate the
+displayed choices. The two displayed edges remain distinct. Neither can be
+omitted, since no allowed edge skips a level. Every interior label has one edge on either side.
+A singleton top receives both edges. At level zero and at a
+two-label top each label still needs one edge, forcing the edge
+within that level. This specifies the cycle. Direct substitution covers
+$n=1,2$ for the minimum.
+\end{proof}
+
+\subsection{The first two positive excesses}
+
+\begin{theorem}\label{thm:first}
+For $m\ge4$,
+\[
+ (\supp_n-L)\cap[0,m+1]=\{0,m-1,m+1\}.
+\]
+\end{theorem}
+\begin{proof}
+By a positive excess we mean $U-L>0$. Such a cycle contains an edge with $|d|\ge2$,
+by the forced-edge argument above. Such an edge pays at least
+$6(m-1)$ by \eqref{eq:bound} for $t=2$, while $t\ge3$ pays at least
+$6(2m-1)$. Two edges with $|d|\ge2$ therefore exceed the budget
+$6(m+1)$. For a single edge with $|d|=2$ the contribution is
+$6(m-1)+3m(2-c)$ or $6(m+1)+3m(2-c)$. The minus sign corresponds
+to $d=-2$ and the plus sign to $d=2$. All other edge charges
+vanish and the total cut term is a multiple of $6m$. Thus $6(U-L)=6(m\pm1)+3mK$ for some integer
+$K\ge0$. With the minus sign the remaining budget is $12$, and
+$3m>12$ for $m>4$. Even at $m=4$, $K=1$ could only give the
+allowed endpoint $m+1$. With the plus sign no budget remains.
+
+Write $A=(u_1,\ldots,u_{m-2},1,m)$. The ascent begins with
+$u_1=m-1$ and the label just before $1$ is $u_{m-2}=m-2$,
+from descending level two or the singleton top when $m=4$.
+Replace $A$ by $(u_{m-2},\ldots,u_1,1,m)$, reversing its first
+$m-2$ positions. For instance, at $m=5$ this sends
+$(4,2,3,1,5)$ to $(3,2,4,1,5)$.
+The edge at zero still has weight zero, and the change at the other
+end is $w(m-1,1)-w(m-2,1)=m-1$. The two new boundary edges have
+deviations $-2$ and $0$. The old ones had deviations $-1$ and $-1$.
+Reflect all labels by $x\mapsto m-x$. This negates $d$ and preserves
+the folded levels, all $C_i$, all $c_e$ and all $d_e^2$.
+In the modified cycle only the edge with $d=-2$
+contributes to $\sum_e(d_e^3-d_e)$. Reflection increases this sum
+by $12$, hence increases $U$ by two.
+\end{proof}
+
+For example, at $n=5$ the cycle $0,3,2,1,4$ gives $U=28$.
+Reversing the indicated block gives $0,2,3,1,4$ of weight $31$.
+Its reflection has weight $33$. The corresponding cubic totals
+are $368$, $386$ and $398$.
+
+\section{Insertion and the upper deficits}
+
+Put $H_m=\max\supp_{m+1}$ and
+$\deficits_m=\{H_m-u:u\in\supp_{m+1}\}$. Here $\deficits_m$ records realized deficits. A deficit is measured downwards
+from the maximum. All interval statements about supports refer to integers.
+
+\begin{theorem}\label{thm:insert}
+For $m\ge1$,
+\[
+ H_m=\frac{m(m-1)^2(m+4)}4.
+\]
+For $m\ge3$ and $0\le r<2m-3$,
+\begin{equation}\label{eq:delete}
+ r\in\deficits_m\quad\Longleftrightarrow\quad
+ \text{some cycle on $0,\ldots,m-1$ of weight $H_{m-1}-r$
+ contains $\{m-2,m-1\}$.}
+\end{equation}
+For each fixed $r\ge0$, membership in $\deficits_m$ is constant
+from the first $m\ge3$ satisfying $2m-3>r$ onwards.
+\end{theorem}
+\begin{proof}
+Take $m\ge3$. Deleting $m$ and restoring the edge between its
+two neighbors gives a cycle on $0,\ldots,m-1$. The inverse insertion
+into $\{x,y\}$, $0\le x<y<m$, adds
+$F_m(x,y)=w(m,x)+w(m,y)-w(x,y)$.
+The identity
+\[
+ 2(F_m(x+1,y)-F_m(x,y))=(m-y)(m+y+2x+1)
+\]
+and its symmetric counterpart give strict coordinate monotonicity.
+Ordering $x<y$, the best pair is $\{m-2,m-1\}$, with gain
+$g_m=m^3-4m+3$. Thus deletion gives $H_m\le H_{m-1}+g_m$.
+Simultaneously construct equality and the optimal site for the
+following step. The triangle has weight $H_2=3$ and contains
+$\{1,2\}$. Given a maximizer containing $\{m-2,m-1\}$, insert
+$m$ there. This attains the upper bound and creates $\{m-1,m\}$.
+Summation, or taking first differences,
+gives the claimed formula, also correct for $m=1,2$.
+
+Every other pair is coordinatewise bounded by $(m-3,m-1)$.
+The loss at this second pair is exactly $2m-3$.
+For every cycle of weight $U$ with deleted weight $U'$,
+\[
+ H_m-U=(H_{m-1}-U')+(g_m-F_m(x,y)).
+\]
+Both summands are nonnegative. Below the threshold every realization
+must therefore restore $\{m-2,m-1\}$ upon deletion, with deficit
+unchanged. Conversely insert at that edge to recover deficit $r$.
+This proves \eqref{eq:delete}. In particular every such realization
+contains $\{m-1,m\}$. For example, at $m=4$ the deficit $5$ is
+at the threshold. Inserting $4$ between $1$ and $3$ in the maximizing
+order $0,2,3,1$ gives weight $67=72-5$, although $21-5$ is absent
+from $\supp_4=\{9,18,21\}$.
+
+Once $2m-3>r$, absence at $m$ implies absence at $m+1$ by deletion
+since $2(m+1)-3>r$. Presence at $m$ implies presence at $m+1$
+by insertion at $\{m-1,m\}$. Induction proves stability. In fact
+any witness containing this edge extends indefinitely by best
+insertions, irrespective of the threshold.
+\end{proof}
+
+After zero the maximizing order $E$ consists of positive even labels
+in increasing order followed by odd labels in decreasing order.
+This follows by inserting each successive maximum between its two
+predecessors. 
+\paragraph{Classical extreme tours.}
+Both $E$ and $A$ are classical \cite{supnick,survey}. Take symmetric
+costs $C_{xy}=K-w(x,y)$ with a fixed sufficiently large $K$.
+Their mixed forward difference is $-(x+y+1)$. Summing over
+rectangles gives $C_{ac}+C_{bd}\le C_{ad}+C_{bc}$ for $a<b$,
+$c<d$. Apply this first to rows $i,l$ and columns $j,k$, then to
+rows $i,j$ and columns $k,l$. By symmetry, for $i<j<k<l$,
+\[
+ C_{ij}+C_{kl}\le C_{ik}+C_{jl}\le C_{il}+C_{jk}.
+\]
+These are the Supnick inequalities. With label $x$ of rank $x+1$,
+the shortest tour for $C$ gives $E$ and the longest gives $A$,
+up to rotation and reversal \cite[Theorem~2.5 and \S2.2.3]{survey}.
+The proofs here quantify departures from both extremes.
+
+For comparison, the quadratic score is $nm^2+\sum d_e^2$.
+Since $\sum d_e^2\ge\sum c_e\ge2h$, with equality on $A$,
+folding also proves the minimum proposed by Montgomery.
+The same rectangle argument applies to $K-xy$, so $E$ maximizes
+the sum of adjacent products. Its successive gains at label $j$
+are $j^2-2$ for $j\ge3$, starting from $2$ at $j=2$.
+Subtracting the minimum product sum
+$(nm^2+2h)/2-\sum_{j=0}^m j^2$ from
+$2+\sum_{j=3}^m(j^2-2)$ and adding one gives Brown's reported
+count for $n>6$. This computes the span alone. Equality of the
+count and the span would imply coverage of every product sum.
+
+\subsection{Two small finite certificates}\label{sec:base}
+
+For a starting label $s$ and a nonempty set $Q$ disjoint from $s$,
+write $P_s(Q,y)$ for the set of weights of paths starting at $s$,
+visiting exactly the vertices in $Q$ thereafter and ending at $y\in Q$.
+For a set $X$ write $X+b=\{u+b:u\in X\}$. We use
+\begin{align}
+ P_s(\{y\},y)&=\{w(s,y)\},\nonumber\\
+ P_s(Q,y)&=\bigcup_{x\in Q\setminus\{y\}}
+ \big(P_s(Q\setminus\{y\},x)+w(x,y)\big),\quad |Q|>1.
+ \label{eq:subset}
+\end{align}
+Removing or appending the last edge proves the recurrence by induction
+on $|Q|$. This is a set-valued version of the subset dynamic program
+of Bellman and of Held and Karp \cite{bellman,hk}. Retaining only a minimum would lose the
+information needed for counting distinct totals. For $s=0$ and
+$Q=\{1,\ldots,m\}$ the union over endpoints gives $\supp_n$.
+
+\begin{corollary}\label{cor:holes}
+For every $m\ge5$ the missing deficits in $[0,8]$ are precisely
+$D=\{1,2,4,6,8\}$. For every $m\ge11$ the missing deficits in
+$[0,1999]$ are again precisely $D$.
+\end{corollary}
+\begin{proof}
+At $m=5$ enumeration of the $5!$ orders after zero gives $H_5=180$
+and the realized deficits $0,3,5,7$ in $[0,8]$.
+The unrestricted recurrence \eqref{eq:subset} gives the same set in this window. To see why all four
+persist, the following lists, read after zero, give them in order.
+\[
+ (1,3,5,4,2),\quad(1,2,4,5,3),\quad(1,4,5,3,2),\quad(1,3,4,5,2).
+\]
+Each contains $\{4,5\}$, so each admits all successive best insertions.
+
+For the longer window take $m=11$ and require $\{10,11\}$. Compute
+\[
+ R=\bigcup_{y=0}^{9}
+ \left(P_{11}(\{0,\ldots,9\},y)+w(y,10)+w(10,11)\right).
+\]
+This includes exactly all cycles with the required edge. Orient
+that edge from $10$ to $11$ and delete it to read the path from
+$11$ to $10$. Zero occurs between these endpoints. Starting with the ten singleton
+sets and applying \eqref{eq:subset} in order of increasing cardinality
+gives $\max R=4125=H_{11}$ and
+\[
+ \{0\le j\le1999:4125-j\notin R\}=D.
+\]
+The absence of $D$ after $m=5$ follows from \eqref{eq:delete},
+since $2m-3\ge9$ for every insertion with $m\ge6$.
+Each witness in $R$ has the required edge and thus propagates by
+best insertions regardless of the size of its deficit.
+\end{proof}
+
+\section{An exact count from three intervals}\label{sec:algorithm}
+
+We now specialize to $16\le n\le128$ and abbreviate $H=H_m$.
+The following decomposition separates the two types of evidence
+that enter the calculation.
+
+\begin{proposition}\label{prop:count}
+For $16\le n\le128$, suppose $W$ is an integer with $0<W$ and $L+W\le H-1999$. Suppose further that every integer
+in $[L+W,H-1999]$ has a witness. Let $M_j$ be the indicator of
+$L+j\in\supp_n$ for $0\le j<W$. Then
+\begin{equation}\label{eq:count}
+ a(n)=H-L+1-5-\sum_{j=0}^{W-1}(1-M_j).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first interval contributes $\sum M_j$, the middle contributes
+$H-1999-L-W+1$, and the last $1999$ integers contribute $1999-5$
+by Corollary~\ref{cor:holes}. The boundary $H-1999$ is counted
+exactly once, in the middle.
+\end{proof}
+
+\subsection{Certifying a long interval by short displacements}
+
+For an order $q=(q_0,\ldots,q_{m-1})$ of $1,\ldots,m$, allow a
+permutation of its positions in which position $k$ receives $q_p$
+only if $|p-k|\le b$. We describe how to compute all the resulting
+weights without recording the permutations.
+
+Initially the last vertex is zero and the only weight is zero.
+Just before filling position $k$, retain the last vertex $x$, the
+used positions in $[k-b,k+b]$ and a set of attainable partial weights.
+Out-of-range positions are unavailable. Choose an unused $p$ in
+the window, mark it used, append $y=q_p$ and translate the set by
+$w(x,y)$. Require position $k-b$ to have been used if it exists,
+then move the window one place. Take unions for equal states.
+After $m$ steps collect the weights over all final states.
+
+Every position leaving the window has been used and can never
+return. Positions beyond the window have never been used. Thus the
+state contains precisely the information needed for all future
+choices. Induction on $k$ proves both that every retained bit comes
+from a legal partial order and that no admissible order is lost.
+At termination the $m$ choices are a permutation. The final edge to
+zero adds zero weight. For fixed $b$ there are at most
+$2^{2b+1}(2b+2)$ state slots per layer, since the preceding window
+bounds the last vertex and we allow an initial sentinel.
+Bit sets are stored relative to a minimum partial weight, so a large
+common translation does not require a long string of leading zeros.
+At each step a first traversal finds the destination spans from incoming
+translations. A second aligns the translated bits to the destination
+minimum and takes their union, masking unused high bits.
+
+\paragraph{Choice of orders.}
+Use $A$ and $E$ with $b=3$. For additional orders take a prefix
+of $A$ of length $k$, then append $E$ after removing all labels
+in that prefix. Use $b=2$ and try, in order,
+\[
+ 4,8,12,16,20,\quad 2,6,10,14,18,
+\]
+skipping lengths greater than $m$. Then use the three labels
+$(k,1,k-1)$ in place of the prefix for $k=60,63,\ldots\le m$,
+and finally permit all prefix lengths $1,\ldots,m$ in order.
+Stop adding orders once the union covers $[L+130m,H-1999]$.
+Here $130$ is an empirical resource limit. No theorem guarantees
+coverage at this cutoff. An uncovered position at exhaustion would
+stop the calculation. For a recorded total of $p$ passes, take
+exactly the first $p-3$ eligible additional orders, counting
+repetitions, besides the two initial passes and the refinement.
+
+\paragraph{Refinement near the minimum.}
+One further pass uses $A$ with $b=5$. On \emph{both} edges incident
+to zero as well as on internal edges, use the cost
+\[
+ q_m(d)=md^2+(d^3-d)/3=B/3+mc .
+\]
+This is nonnegative, and its sum is $2mh+2(U-L)$ by
+Lemma~\ref{lem:charge}. We can therefore truncate every partial set
+at $2m(h+130)$ inclusive. Translate completed costs back to $U$
+before forming the union. Let $W$ be one plus the largest offset left uncovered by these restricted passes
+in $[0,H-1999-L]$, or zero if none is missing.
+For each size computed we obtained $0<W\le130m$ and the required
+interval ordering. The choice of orders affects cost and width.
+Failure to witness a weight gives no exclusion.
+
+\subsection{Exhaustion below the witnessed interval}\label{sec:front}
+
+Visit the vertices in increasing order of $(f(x),x)$, namely
+$0,m,1,m-1,\ldots$. When visiting a vertex $x$, complete its
+degree to two by choosing distinct later neighbors with available
+degree. All edges to earlier vertices have already been chosen.
+Charge $B_e/3$ when selecting edge $e$. Immediately after finishing
+level $i<h$, add $m(C_i-2)$.
+By \eqref{eq:charge} the final charge is $2(U-L)$.
+Every increment is nonnegative on a completable state, so discard
+partial charges at least $2W$.
+
+As in frontier search for constrained subgraphs \cite{frontier},
+we track degrees and connectivity. We propagate weight sets directly
+without constructing a decision diagram. Here the state is a sorted multiset of pairs of
+labels. Each pair represents the two ends of a path through visited
+vertices. The labels specify the future vertices at which its two
+ends will arrive. Even when two ends have the same future label
+we delay joining them until the visit to that vertex.
+The multiplicity of a label is its degree already assigned.
+The empty state starts with charge set $\{0\}$.
+
+\begin{enumerate}
+\item With no arriving ends, create a pair from the two chosen neighbors.
+\item With one arriving end, replace it in its pair by the new neighbor.
+\item With two arriving ends from different paths, remove their pairs
+and join the opposite ends into one pair.
+\end{enumerate}
+If the two ends of a path arrive at one vertex, that path will
+close there. As no further edge can touch the resulting cycle,
+reject such a pair as soon as it is formed, except when that vertex
+is the only one left and this is the only pair. In this last case
+accept the closure directly. If $r$ pairs are untouched by a step,
+the new state has $r+1$ pairs, hence $2(r+1)$ crossing ends.
+At a completed level the cut increment is therefore $2mr$.
+At the final accepted step $r=0$.
+For instance, on $0,3,2,1,4$ the visits $0,4,1,3$ give successive
+single pairs $(3,4),(1,3),(2,3),(2,2)$. Only $2$ is left at closure.
+
+\begin{lemma}\label{lem:exact}
+The union of charges accepted at closure is
+$\{2j:0\le j<W,\ L+j\in\supp_n\}$.
+\end{lemma}
+\begin{proof}
+Given a Hamiltonian cycle, expose each edge at its earlier vertex.
+The three transitions describe exactly the path components obtained
+by splitting the future vertices into separate ends. Degree bounds
+hold, and premature closure would disconnect the cycle.
+If its final charge is below $2W$, monotonicity preserves it at
+every step. Conversely, every accepted sequence of choices assigns
+degree two everywhere and closes a single path into a spanning cycle.
+The pairs specify all future incidences and which ends are already
+connected. Thus partial solutions with the same multiset have identical
+legal continuations before charge truncation. Indeed, the multiset
+determines each neighbor choice's legality, successor and increment.
+Induction on the remaining visits gives the same increment sequence
+for any fixed continuation from either history. Truncation then
+acts separately on each initial charge. Taking the union of their charge sets loses no weight
+and cannot create an unrealizable one. This proves the claim since
+each step consumes a vertex and all choices are finite.
+\end{proof}
+
+The implementation packs each ordered pair of endpoints
+$u\le v$ into two eight-bit fields. After removing the arriving
+pairs, it counts degrees in the untouched pairs. In a nonterminal
+step it rejects $u=v$ or either new endpoint already having
+multiplicity two among the untouched pairs. It shifts a bit set by each increment and takes
+bitwise unions. It compares full keys even on hash collisions.
+The terminal set must contain zero and no odd index. Its even bits
+give $M_j$ in \eqref{eq:count}. At most $\min(k,n-k)$ pairs
+can cross after $k$ vertices, by the degree bound on both sides.
+Thus 64 pairs suffice through $n=128$. When there are 64 pairs,
+all 64 remaining vertices are saturated, so the next vertex removes
+incoming pairs before a new pair is stored.
+
+\section{Results and verification}\label{sec:results}
+
+\begin{theorem}[Computer-assisted enumeration]\label{thm:table}
+For $1\le n\le128$ the values of $a(n)$ are those in
+Table~\ref{tab:all}. In particular $a(16)=9604$, $a(101)=17\,143\,790$
+and $a(128)=44\,344\,925$.
+\end{theorem}
+\begin{proof}
+For $n=1$ the weight is zero. For $2\le n\le15$ we evaluated
+\eqref{eq:subset} with $s=0$. For each of the remaining 113 sizes
+the computation described in Section~\ref{sec:algorithm} succeeded
+in witnessing the middle with the listed families of orders.
+It checked the width and both interval
+boundaries before accepting a count. Lemma~\ref{lem:exact} supplies
+the first interval, and Corollary~\ref{cor:holes} supplies the last.
+The resulting membership sets give the entries by
+\eqref{eq:count}. We checked the counts a second time from the saved
+lower masks and the formulas for the endpoints. This last step
+checks the assembly of the three intervals and depends on the
+computed masks and middle coverage. The computation records
+attainability bits and pass counts, without storing individual
+permutations for the middle.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The complete count. Read each pair of columns downwards.
+Indices $1$ through $15$ reproduce the reference table \cite{oeis}.}
+\label{tab:all}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+$n$&$a(n)$&$n$&$a(n)$&$n$&$a(n)$&$n$&$a(n)$\\
+\midrule
+1 & 1 & 33 & 188780 & 65 & 2917861 & 97 & 14577053 \\
+2 & 1 & 34 & 213121 & 66 & 3102738 & 98 & 15189734 \\
+3 & 1 & 35 & 239702 & 67 & 3296198 & 99 & 15821424 \\
+4 & 3 & 36 & 268729 & 68 & 3498621 & 100 & 16472710 \\
+5 & 12 & 37 & 300270 & 69 & 3710159 & 101 & 17143790 \\
+6 & 46 & 38 & 334545 & 70 & 3931207 & 102 & 17835272 \\
+7 & 163 & 39 & 371625 & 71 & 4161916 & 103 & 18547346 \\
+8 & 405 & 40 & 411741 & 72 & 4402697 & 104 & 19280641 \\
+9 & 770 & 41 & 454975 & 73 & 4653702 & 105 & 20035348 \\
+10 & 1252 & 42 & 501561 & 74 & 4915355 & 106 & 20812105 \\
+11 & 1921 & 43 & 551592 & 75 & 5187812 & 107 & 21611113 \\
+12 & 2816 & 44 & 605310 & 76 & 5471510 & 108 & 22433012 \\
+13 & 3977 & 45 & 662812 & 77 & 5766604 & 109 & 23278021 \\
+14 & 5464 & 46 & 724355 & 78 & 6073551 & 110 & 24146784 \\
+15 & 7313 & 47 & 790034 & 79 & 6392504 & 111 & 25039523 \\
+16 & 9604 & 48 & 860126 & 80 & 6723934 & 112 & 25956897 \\
+17 & 12372 & 49 & 934724 & 81 & 7068000 & 113 & 26899135 \\
+18 & 15708 & 50 & 1014119 & 82 & 7425181 & 114 & 27866900 \\
+19 & 19658 & 51 & 1098410 & 83 & 7795642 & 115 & 28860431 \\
+20 & 24317 & 52 & 1187896 & 84 & 8179874 & 116 & 29880402 \\
+21 & 29739 & 53 & 1282682 & 85 & 8578046 & 117 & 30927053 \\
+22 & 36029 & 54 & 1383079 & 86 & 8990662 & 118 & 32001073 \\
+23 & 43246 & 55 & 1489196 & 87 & 9417893 & 119 & 33102701 \\
+24 & 51509 & 56 & 1601357 & 88 & 9860257 & 120 & 34232646 \\
+25 & 60876 & 57 & 1719673 & 89 & 10317928 & 121 & 35391145 \\
+26 & 71484 & 58 & 1844482 & 90 & 10791434 & 122 & 36578921 \\
+27 & 83387 & 59 & 1975898 & 91 & 11280958 & 123 & 37796217 \\
+28 & 96743 & 60 & 2114269 & 92 & 11787034 & 124 & 39043764 \\
+29 & 111606 & 61 & 2259718 & 93 & 12309854 & 125 & 40321811 \\
+30 & 128145 & 62 & 2412602 & 94 & 12849962 & 126 & 41631101 \\
+31 & 146420 & 63 & 2573047 & 95 & 13407552 & 127 & 42971887 \\
+32 & 166610 & 64 & 2741423 & 96 & 13983185 & 128 & 44344925 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the count.}
+At $n=16$ the two radius-three passes and the radius-five
+refinement suffice to determine $W$. The span from $4305$ to $13965$ contains $9661$
+integers. The first missing offsets are $1,\ldots,13$ and $15$
+by Theorem~\ref{thm:first}. Of the first $293$ bits, $52$ are zero, giving
+$9661-52-5=9604$. At $n=128$ the endpoints are $21\,685\,377$
+and $66\,032\,253$. The last missing lower offset is $3239$,
+although the search covers $5782$ offsets. Thus every integer
+from $L+3240$ through $H-9$ occurs, and
+\[
+ 44\,346\,877-1947-5=44\,344\,925.
+\]
+The intermediate widths and zero counts in Table~\ref{tab:widths}
+show how the two quantities vary with $n$.
+The two examples illustrate why the width of the exhaustive part
+and the number of missing weights are different quantities.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected lower searches. $Z$ is the number of zeros among
+the $W$ bits. The last column gives the largest missing lower offset.
+Passes count calls, including repeated orders and the final refinement.
+The rows include the three unrestricted comparisons above 15,
+intermediate samples, the two work peaks and the endpoint.}
+\label{tab:widths}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$&$L$&$H$&Passes&$W$&$Z$&Last offset\\
+\midrule
+16 & 4305 & 13965 & 3 & 293 & 52 & 99 \\
+17 & 5568 & 18000 & 3 & 286 & 56 & 102 \\
+18 & 7072 & 22848 & 3 & 368 & 64 & 125 \\
+26 & 32800 & 104400 & 3 & 550 & 112 & 189 \\
+41 & 214000 & 669240 & 3 & 1022 & 261 & 457 \\
+61 & 1081500 & 3341760 & 5 & 1770 & 538 & 931 \\
+81 & 3416000 & 10484880 & 6 & 2698 & 876 & 1477 \\
+101 & 8337500 & 25482600 & 21 & 3955 & 1306 & 2350 \\
+123 & 18467323 & 56265363 & 29 & 5797 & 1819 & 2986 \\
+124 & 19080129 & 58125741 & 29 & 5843 & 1844 & 3013 \\
+128 & 21685377 & 66032253 & 31 & 5782 & 1947 & 3239 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite computation and its limits}
+
+The serial C17 implementation \cite{project} represents sets by
+arrays of 64-bit words. It clips translated sets at their specified
+limits, clears padding bits and checks that no previously witnessed
+weight in the lower interval disappears. It also checks for witnesses
+contradicting the five upper exclusions. In the measured range
+$286\le W\le5843$. The enforced bound $W\le130m$ allows at most
+$33020$ charge bits. For $m\le127$ we have $|d|\le127$ and
+$xy(x+y)\le127\cdot126\cdot253=4\,048\,506$ for distinct labels. The bound $H_m\le66\,032\,253$
+follows from Theorem~\ref{thm:insert}. The code uses wider integer
+arithmetic in the normalization identity, checked allocation sizes
+and 64-bit transition counters. No floating-point comparison decides
+membership.
+
+The recorded build used GCC 13.3.0 at \texttt{-O3}. The complete run used
+one thread on an AMD Ryzen 9 7940HS processor under Linux
+and took about 249 seconds. The reported peak resident size was
+$456\,084$ KiB. The lower searches attempted $1\,433\,624\,802$
+transitions in total, counting choices after filtering individual edge
+fees to be below $2W$ but before testing the combined shift,
+closure and degrees. A forced join counts as one attempt. The largest number in one size was
+$58\,926\,212$ at $n=124$, whereas the largest layer contained
+$37\,798$ keys at $n=123$. A sizing variant derived from the same
+C transition loop kept only the smallest charge per key.
+It stores this minimum plus one, reserving zero for absence.
+Its shifted value exceeds $2W$ exactly when the shifted minimum
+is at least $2W$. A key survives a fixed upper cutoff
+exactly when its smallest charge survives, since future increments
+are nonnegative and depend on the key and choices. This checks storage and work counts but cannot recover the support. The peak key count and
+the number of attempted transitions agreed at all 113 sizes. The timings describe one
+execution. We give no bound on the growth of $W$ beyond the table.
+
+\subsection{Checks with different representations}
+
+We enumerated the original cubic totals directly through $n=10$.
+An unrestricted subset calculation in Python agreed in counts and
+extrema through $n=18$, including complete set comparisons at
+$n=16,17,18$. We also evaluated the fixed-edge base of
+Section~\ref{sec:base} using ordinary sets of integers.
+We compared the supports reconstructed from the saved lower bits,
+covered interval and upper exclusions with the unrestricted Python
+recurrence. Both sides use the normalization. The C and Python
+programs share development authorship. A separate coverage test
+calls the same C middle routine and checks its stopping conditions.
+
+For $n=16,17,26,41,71$ a second lower computation reversed the order
+within each level. It joined paths immediately at saturated future
+vertices and kept their labels separately from the pairing of free
+ends. It agreed on every lower bit and the next eight positions.
+This checks the handling of connectivity under a different state
+representation while sharing the cut identity.
+The check at $71$ was added during manuscript revision.
+For example, at $16$ the restricted passes leave $135$ zeros below
+$W$, of which the exhaustive calculation fills $83$.
+
+For $n=16,17,26,41,64,101,128$ a Python calculation used absolute
+sets of used labels and processed the orders in reverse order.
+It recovered the middle coverage and $W$ and checked that lower
+witnesses occurred in the saved masks. It used the same families
+of orders and their recorded numbers. These comparisons test
+different parts of the calculation. Above $18$ we rely on the
+three-interval proof and computation for the full count.
+
+\subsection{Arithmetic verified in Lean}
+
+We checked eight theorems with Lean 4.36.0 and its standard library
+\cite{lean}. In the namespace \texttt{A008781}, \texttt{folded}
+bounds the difference of the folded labels, \texttt{edge} proves
+nonnegativity of $B$ assuming $m\ge1$, $d\ge-m$ and
+$c\le |d|$, and \texttt{expand} proves the single-edge
+expansion. The theorem \texttt{account} sums the expansion over a list
+of pairs $(d,c)$. Given zero total deviation, the score identity
+and the normalization, \texttt{certificate} yields the equality
+with $\sum_e c_e$ in place of $\sum_i C_i$ in \eqref{eq:charge}.
+The theorem \texttt{prune} justifies discarding a partial payment
+of at least $6W$ in the unscaled units if the remaining payment
+is nonnegative. Division by three gives the frontier cutoff $2W$.
+The refinement instead adds $2mh$ to the completed doubled excess
+and retains equality at its cap. Finally \texttt{step} and \texttt{gap} concern
+twice the insertion gain and certify the increment formula and
+a doubled loss greater than $16$ between the two specified pairs
+for $m\ge6$, sufficient to exclude losses through eight at each
+subsequent insertion. Identifying the best pairs and deriving the exact
+undoubled loss $2m-3$ are arguments on paper.
+
+The axiom reports list only subsets of propositional extensionality,
+classical choice and quotient soundness. The translation from cycles
+to the list hypotheses, the cut argument, the constructions at the
+minimum, the recurrence proofs and the finite computations lie
+outside this formalization.
+
+\section{Conclusion}
+
+At the lower end of the spectrum the first positive displacement
+grows with the number of labels. At the upper end each fixed deficit
+eventually has a permanent status. This difference leads to two
+distinct ways of proving absence, by a bounded search from below and
+by deletion from above. Together with the witnessed middle they
+give $113$ further terms relative to the consulted OEIS table through $n=15$. A natural question
+is whether one can bound the last lower gap uniformly as a function
+of $m$ without constructing the middle separately at each size.
+
+\section*{Data availability}
+The source code, table of values, membership records, computation log,
+verification programs and Lean proofs are held locally for the project repository and archive listed
+in the References. The GitHub address identifies the intended public
+repository. The Zenodo DOI is a placeholder to be replaced after the
+first publication on Zenodo when the author supplies the verified
+official locator. No public deposit is claimed here.
+
+\section*{AI use disclosure}
+In December 2026 OpenAI Codex assisted with the mathematics,
+software and writing. Review reports identify Claude Opus 5.6,
+Grok 4, Meta AI Muse Spark 1.3, MiniMax-M3.1-Flash and GLM
+(including GLM 5.3 Flash), as well as Gemini and Qwen in code
+review. These are reported identities. Exact versions are unavailable
+for some contributions, including the underlying Codex sessions.
+
+\paragraph{Mathematical analysis.}
+Codex helped develop the folded charges and cut argument,
+the constructions near the minimum, insertion stability and the
+finite certificates. It prepared and checked the Lean proofs locally.
+Gemini Notebook suggested analogies with layered dynamic programming
+and deduplication by union. The mathematical justifications and the
+limits of formal verification appear above.
+
+\paragraph{Algorithm and code.}
+Codex helped design the interval split, order schedule and truncation
+tests, wrote C and Python code and ran the Python subset, direct enumeration, alternate lower,
+middle replay and receipt checks locally.
+The implementations share this development history. External AI
+code reviews informed tests including removal of a cut charge,
+filling upper gaps and recovery after interrupted writes.
+Carlo Corti approved the strategy,
+ran the final computation and executed its technical verification.
+The numerical claims rest on the local artifacts, including the saved
+membership masks, verification logs and consolidated result table.
+We did not use conversational assertions as numerical evidence.
+
+\paragraph{Manuscript.}
+Codex drafted and revised the text, constructed the tables
+and checked proofs against computational records. AI manuscript
+reviews prompted clearer indexing, attribution of earlier work
+and a more explicit account of shared verification steps.
+One first-round manuscript report did not establish its model identity.
+The second round comprised reports identifying Claude Opus 5.6,
+Meta AI Muse Spark 1.3 and MiniMax-M3.1-Flash. Carlo Corti
+takes full scientific responsibility for the mathematical statements,
+algorithm, implementation, numerical results, validation boundaries
+and conclusions.
+
+\clearpage
+\begin{thebibliography}{99}
+\sloppy\raggedright
+\bibitem{bellman}
+R. Bellman, Dynamic programming treatment of the travelling salesman
+problem, \emph{J. ACM} \textbf{9} (1962), no.~1, 61--63.
+DOI \nolinkurl{10.1145/321105.321111}.
+
+\bibitem{brown}
+K. Brown, \emph{The Dartboard Sequence}, MathPages, accessed
+28 December 2026. \url{https://www.mathpages.com/home/kmath025.htm}.
+
+\bibitem{survey}
+R. E. Burkard, V. G. Deineko, R. van Dal, J. A. A. van der Veen
+and G. J. Woeginger, Well-solvable special cases of the traveling
+salesman problem: A survey, \emph{SIAM Rev.} \textbf{40} (1998),
+no.~3, 496--546. DOI \nolinkurl{10.1137/S0036144596297514}.
+
+\bibitem{project}
+C. Corti, \emph{The spectrum of cubic adjacent sums on a circle and OEIS A008781},
+Planned GitHub repository and Zenodo archive, 2026.
+\url{https://github.com/carcorti/A008781};
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+
+\bibitem{lean}
+L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming
+language, in A. Platzer and G. Sutcliffe (eds.), \emph{Automated
+Deduction -- CADE 28}, Lecture Notes in Computer Science \textbf{12699},
+Springer, Cham, 2021, 625--635.
+DOI \nolinkurl{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{hk}
+M. Held and R. M. Karp, A dynamic programming approach to sequencing
+problems, \emph{J. Soc. Indust. Appl. Math.} \textbf{10} (1962),
+no.~1, 196--210. DOI \nolinkurl{10.1137/0110015}.
+
+\bibitem{irvine}
+S. A. Irvine, \emph{A008781.java}, jOEIS, master branch, accessed
+28 December 2026.
+\url{https://github.com/archmageirvine/joeis/blob/master/src/irvine/oeis/a008/A008781.java}.
+
+\bibitem{frontier}
+J. Kawahara, T. Inoue, H. Iwashita and S. Minato, Frontier-based
+search for enumerating all constrained subgraphs with compressed
+representation, \emph{IEICE Trans. Fundam. Electron. Commun.
+Comput. Sci.} \textbf{E100-A} (2017), no.~9, 1773--1784.
+\url{https://doi.org/10.1587/transfun.E100.A.1773}.
+
+\bibitem{mont}
+H. L. Montgomery, \emph{Kevin Brown's enumeration problem},
+manuscript, 4 October 1994.
+\url{https://oeis.org/A007773/a007773.pdf}.
+
+\bibitem{square}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, A007773, K. S. Brown and H. L. Montgomery,
+extended by D. W. Wilson, consulted 28 December 2026.
+\url{https://oeis.org/A007773}.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, A008781, contributed by O. G\'erard, revision 23,
+24 February 2020, consulted 28 December 2026.
+\url{https://oeis.org/A008781}.
+
+\bibitem{supnick}
+F. Supnick, Extreme Hamiltonian lines, \emph{Ann. of Math.} (2)
+\textbf{66} (1957), no.~1, 179--201.
+\url{https://doi.org/10.2307/1970124}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article and software. Version and date are provisional. The Zenodo DOI is a placeholder."
+type: software
+title: "A008781: distinct cubic adjacent sums on a circle"
+abstract: "Exact counts for circular permutations of 0 through n-1 for n = 1 through 128, with a C17 implementation, membership records, Python verification and Lean arithmetic proofs."
+authors:
+  - family-names: Corti
+    given-names: Carlo
+    email: carlo.corti@outlook.com
+version: v1.0
+date-released: 2026-12-29
+license-url: https://github.com/carcorti/A008781/blob/HEAD/LICENSE
+repository-code: https://github.com/carcorti/A008781
+url: https://doi.org/10.5281/zenodo.xxxxxxxx
+doi: 10.5281/zenodo.xxxxxxxx
+keywords:
+  - A008781
+  - OEIS
+  - circular permutations
+  - dynamic programming
+  - Hamiltonian cycles
+preferred-citation:
+  type: article
+  title: "The spectrum of cubic adjacent sums on a circle and OEIS A008781"
+  authors:
+    - family-names: Corti
+      given-names: Carlo
+      email: carlo.corti@outlook.com
+  year: 2026
+  doi: 10.5281/zenodo.xxxxxxxx
+  url: https://doi.org/10.5281/zenodo.xxxxxxxx

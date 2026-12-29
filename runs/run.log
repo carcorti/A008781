@@ -1,0 +1,309 @@
+BEGIN start b650d3feffa721210e33401dac95dd59baaed9d5fd7b12285acf6de71805ab37 2026-12-28T15:25:02.072328+00:00
+1 1
+n=1 L=0 H=0 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=8 rss_KiB=20152 elapsed=0.002166 total=0.006378 committed=1
+2 1
+n=2 L=0 H=0 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=24 rss_KiB=20152 elapsed=0.002011 total=0.008403 committed=2
+3 1
+n=3 L=3 H=3 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=72 rss_KiB=20152 elapsed=0.002014 total=0.010421 committed=3
+4 3
+n=4 L=9 H=21 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=200 rss_KiB=20152 elapsed=0.001990 total=0.012414 committed=4
+5 12
+n=5 L=28 H=72 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=1040 rss_KiB=20152 elapsed=0.002011 total=0.014429 committed=5
+6 46
+n=6 L=60 H=180 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=3864 rss_KiB=20152 elapsed=0.002014 total=0.016446 committed=6
+7 163
+n=7 L=123 H=375 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=18480 rss_KiB=20152 elapsed=0.002022 total=0.018471 committed=7
+8 405
+n=8 L=217 H=693 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=78936 rss_KiB=20152 elapsed=0.002020 total=0.020496 committed=8
+9 770
+n=9 L=368 H=1176 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=311448 rss_KiB=20152 elapsed=0.002091 total=0.022590 committed=9
+10 1252
+n=10 L=576 H=1872 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=1106160 rss_KiB=20152 elapsed=0.002684 total=0.025278 committed=10
+11 1921
+n=11 L=875 H=2835 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=3686760 rss_KiB=20152 elapsed=0.003899 total=0.029181 committed=11
+12 2816
+n=12 L=1265 H=4125 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=11715080 rss_KiB=20152 elapsed=0.011861 total=0.041045 committed=12
+13 3977
+n=13 L=1788 H=5808 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=35783384 rss_KiB=40164 elapsed=0.032923 total=0.073975 committed=13
+14 5464
+n=14 L=2444 H=7956 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=106497000 rss_KiB=106476 elapsed=0.093013 total=0.166996 committed=14
+15 7313
+n=15 L=3283 H=10647 W=0 seeds=0 peak_keys=0 attempts=0 heap_bytes=306447672 rss_KiB=286200 elapsed=0.262583 total=0.429588 committed=15
+16 9604
+n=16 L=4305 H=13965 W=293 seeds=3 peak_keys=777 attempts=38553 heap_bytes=2982496 rss_KiB=286200 elapsed=0.006811 total=0.436410 committed=16
+17 12372
+n=17 L=5568 H=18000 W=286 seeds=3 peak_keys=572 attempts=30505 heap_bytes=3040680 rss_KiB=286200 elapsed=0.005798 total=0.442217 committed=17
+18 15708
+n=18 L=7072 H=22848 W=368 seeds=3 peak_keys=1147 attempts=72625 heap_bytes=3089440 rss_KiB=286200 elapsed=0.006888 total=0.449116 committed=18
+19 19658
+n=19 L=8883 H=28611 W=318 seeds=3 peak_keys=550 attempts=36412 heap_bytes=3144760 rss_KiB=286200 elapsed=0.005889 total=0.455016 committed=19
+20 24317
+n=20 L=11001 H=35397 W=410 seeds=3 peak_keys=1116 attempts=87668 heap_bytes=3199312 rss_KiB=286200 elapsed=0.007291 total=0.462317 committed=20
+21 29739
+n=21 L=13500 H=43320 W=354 seeds=3 peak_keys=545 attempts=43476 heap_bytes=3253360 rss_KiB=286200 elapsed=0.006654 total=0.468977 committed=21
+22 36029
+n=22 L=16380 H=52500 W=462 seeds=3 peak_keys=1187 attempts=111320 heap_bytes=3305376 rss_KiB=286200 elapsed=0.008932 total=0.477915 committed=22
+23 43246
+n=23 L=19723 H=63063 W=400 seeds=3 peak_keys=603 attempts=55500 heap_bytes=3360816 rss_KiB=286200 elapsed=0.007232 total=0.485153 committed=23
+24 51509
+n=24 L=23529 H=75141 W=506 seeds=3 peak_keys=1182 attempts=127606 heap_bytes=3416352 rss_KiB=286200 elapsed=0.009570 total=0.494727 committed=24
+25 60876
+n=25 L=27888 H=88872 W=430 seeds=3 peak_keys=569 attempts=61234 heap_bytes=3472112 rss_KiB=286200 elapsed=0.008257 total=0.502989 committed=25
+26 71484
+n=26 L=32800 H=104400 W=550 seeds=3 peak_keys=1179 attempts=144495 heap_bytes=3525720 rss_KiB=286200 elapsed=0.012399 total=0.515393 committed=26
+27 83387
+n=27 L=38363 H=121875 W=562 seeds=3 peak_keys=1116 attempts=143184 heap_bytes=3582880 rss_KiB=286200 elapsed=0.010903 total=0.526300 committed=27
+28 96743
+n=28 L=44577 H=141453 W=698 seeds=3 peak_keys=2249 attempts=354599 heap_bytes=3640536 rss_KiB=286200 elapsed=0.016742 total=0.543046 committed=28
+29 111606
+n=29 L=51548 H=163296 W=622 seeds=3 peak_keys=1214 attempts=177871 heap_bytes=3697608 rss_KiB=286200 elapsed=0.014289 total=0.557339 committed=29
+30 128145
+n=30 L=59276 H=187572 W=646 seeds=3 peak_keys=1226 attempts=189204 heap_bytes=3753576 rss_KiB=286200 elapsed=0.015511 total=0.572858 committed=30
+31 146420
+n=31 L=67875 H=214455 W=668 seeds=3 peak_keys=1227 attempts=198115 heap_bytes=3812648 rss_KiB=286200 elapsed=0.015471 total=0.588337 committed=31
+32 166610
+n=32 L=77345 H=244125 W=802 seeds=3 peak_keys=2227 attempts=433415 heap_bytes=3872656 rss_KiB=286200 elapsed=0.021456 total=0.609802 committed=32
+33 188780
+n=33 L=87808 H=276768 W=712 seeds=3 peak_keys=1223 attempts=213283 heap_bytes=3931672 rss_KiB=286200 elapsed=0.015498 total=0.625307 committed=33
+34 213121
+n=34 L=99264 H=312576 W=862 seeds=3 peak_keys=2318 attempts=496471 heap_bytes=3989840 rss_KiB=286200 elapsed=0.024949 total=0.650261 committed=34
+35 239702
+n=35 L=111843 H=351747 W=829 seeds=3 peak_keys=1744 attempts=361244 heap_bytes=4051320 rss_KiB=286200 elapsed=0.021095 total=0.671361 committed=35
+36 268729
+n=36 L=125545 H=394485 W=916 seeds=3 peak_keys=2331 attempts=541224 heap_bytes=4113920 rss_KiB=286200 elapsed=0.029449 total=0.700814 committed=36
+37 300270
+n=37 L=140508 H=441000 W=853 seeds=3 peak_keys=1576 attempts=350775 heap_bytes=4175936 rss_KiB=286200 elapsed=0.022478 total=0.723299 committed=37
+38 334545
+n=38 L=156732 H=491508 W=968 seeds=3 peak_keys=2330 attempts=578935 heap_bytes=4236656 rss_KiB=286200 elapsed=0.033379 total=0.756690 committed=38
+39 371625
+n=39 L=174363 H=546231 W=901 seeds=3 peak_keys=1573 attempts=377879 heap_bytes=4301656 rss_KiB=286200 elapsed=0.025612 total=0.782313 committed=39
+40 411741
+n=40 L=193401 H=605397 W=1018 seeds=3 peak_keys=2291 attempts=613531 heap_bytes=4366128 rss_KiB=286200 elapsed=0.035852 total=0.818176 committed=40
+41 454975
+n=41 L=214000 H=669240 W=1022 seeds=3 peak_keys=2106 attempts=540988 heap_bytes=4431672 rss_KiB=286200 elapsed=0.034805 total=0.852992 committed=41
+42 501561
+n=42 L=236160 H=738000 W=1078 seeds=3 peak_keys=2363 attempts=676812 heap_bytes=4495320 rss_KiB=286200 elapsed=0.040286 total=0.893287 committed=42
+43 551592
+n=43 L=260043 H=811923 W=1072 seeds=3 peak_keys=2095 attempts=573415 heap_bytes=4563416 rss_KiB=286200 elapsed=0.039570 total=0.932869 committed=43
+44 605310
+n=44 L=285649 H=891261 W=1298 seeds=3 peak_keys=4255 attempts=1397738 heap_bytes=4916304 rss_KiB=286200 elapsed=0.069276 total=1.002176 committed=44
+45 662812
+n=45 L=313148 H=976272 W=1122 seeds=3 peak_keys=2081 attempts=603655 heap_bytes=5404560 rss_KiB=286200 elapsed=0.044680 total=1.046867 committed=45
+46 724355
+n=46 L=342540 H=1067220 W=1358 seeds=3 peak_keys=4239 attempts=1478354 heap_bytes=5928696 rss_KiB=286200 elapsed=0.075005 total=1.121899 committed=46
+47 790034
+n=47 L=374003 H=1164375 W=1273 seeds=3 peak_keys=2935 attempts=968611 heap_bytes=6491784 rss_KiB=286200 elapsed=0.058664 total=1.180574 committed=47
+48 860126
+n=48 L=407537 H=1268013 W=1418 seeds=3 peak_keys=4236 attempts=1563385 heap_bytes=7095608 rss_KiB=286200 elapsed=0.081986 total=1.262568 committed=48
+49 934724
+n=49 L=443328 H=1378416 W=1329 seeds=4 peak_keys=2938 attempts=1024356 heap_bytes=7743296 rss_KiB=286200 elapsed=0.065926 total=1.328507 committed=49
+50 1014119
+n=50 L=481376 H=1495872 W=1478 seeds=4 peak_keys=4226 attempts=1646576 heap_bytes=8434712 rss_KiB=286200 elapsed=0.091440 total=1.419954 committed=50
+51 1098410
+n=51 L=521875 H=1620675 W=1282 seeds=4 peak_keys=2116 attempts=721115 heap_bytes=9172944 rss_KiB=286200 elapsed=0.060111 total=1.480076 committed=51
+52 1187896
+n=52 L=564825 H=1753125 W=1611 seeds=4 peak_keys=5178 attempts=2131118 heap_bytes=9959392 rss_KiB=286200 elapsed=0.117449 total=1.597533 committed=52
+53 1282682
+n=53 L=610428 H=1893528 W=1441 seeds=4 peak_keys=2941 attempts=1132618 heap_bytes=10795184 rss_KiB=286200 elapsed=0.083878 total=1.681422 committed=53
+54 1383079
+n=54 L=658684 H=2042196 W=1608 seeds=4 peak_keys=4339 attempts=1874048 heap_bytes=11684104 rss_KiB=286200 elapsed=0.114343 total=1.795778 committed=54
+55 1489196
+n=55 L=709803 H=2199447 W=1592 seeds=4 peak_keys=3821 attempts=1543684 heap_bytes=12625816 rss_KiB=286200 elapsed=0.107956 total=1.903746 committed=55
+56 1601357
+n=56 L=763785 H=2365605 W=1735 seeds=5 peak_keys=5160 attempts=2325351 heap_bytes=13625912 rss_KiB=286200 elapsed=0.146040 total=2.049798 committed=56
+57 1719673
+n=57 L=820848 H=2541000 W=1652 seeds=5 peak_keys=3825 attempts=1606923 heap_bytes=14683672 rss_KiB=286200 elapsed=0.123458 total=2.173268 committed=57
+58 1844482
+n=58 L=880992 H=2725968 W=2071 seeds=5 peak_keys=9868 attempts=4978745 heap_bytes=15802312 rss_KiB=286200 elapsed=0.293221 total=2.466501 committed=58
+59 1975898
+n=59 L=944443 H=2920851 W=1712 seeds=5 peak_keys=3840 attempts=1842226 heap_bytes=16984496 rss_KiB=286200 elapsed=0.135693 total=2.602205 committed=59
+60 2114269
+n=60 L=1011201 H=3125997 W=2028 seeds=5 peak_keys=7566 attempts=3991748 heap_bytes=18232472 rss_KiB=286200 elapsed=0.237212 total=2.839429 committed=60
+61 2259718
+n=61 L=1081500 H=3341760 W=1770 seeds=5 peak_keys=3836 attempts=1916756 heap_bytes=19549120 rss_KiB=286200 elapsed=0.150532 total=2.989971 committed=61
+62 2412602
+n=62 L=1155340 H=3568500 W=2096 seeds=5 peak_keys=7565 attempts=4157768 heap_bytes=20936296 rss_KiB=286200 elapsed=0.260885 total=3.250867 committed=62
+63 2573047
+n=63 L=1232963 H=3806583 W=2086 seeds=5 peak_keys=6866 attempts=3584466 heap_bytes=22397376 rss_KiB=286200 elapsed=0.276877 total=3.527752 committed=63
+64 2741423
+n=64 L=1314369 H=4056381 W=2293 seeds=5 peak_keys=9965 attempts=5662524 heap_bytes=23933208 rss_KiB=286200 elapsed=0.398785 total=3.926547 committed=64
+65 2917861
+n=65 L=1399808 H=4318272 W=2154 seeds=5 peak_keys=6875 attempts=3725469 heap_bytes=25548768 rss_KiB=286200 elapsed=0.282218 total=4.208777 committed=65
+66 3102738
+n=66 L=1489280 H=4592640 W=2446 seeds=5 peak_keys=11566 attempts=6880877 heap_bytes=27245664 rss_KiB=286200 elapsed=0.502049 total=4.710836 committed=66
+n=67 phase=frontier step=54 seeds=5 width=2222 peak_keys=6879 attempts=3478602 committed=66 elapsed=5.0 rss_KiB=286200
+67 3296198
+n=67 L=1583043 H=4879875 W=2222 seeds=5 peak_keys=6879 attempts=3863726 heap_bytes=29026592 rss_KiB=286200 elapsed=0.314830 total=5.025675 committed=67
+68 3498621
+n=68 L=1681097 H=5180373 W=2389 seeds=6 peak_keys=8911 attempts=5520158 heap_bytes=30894032 rss_KiB=286200 elapsed=0.420567 total=5.446250 committed=68
+69 3710159
+n=69 L=1783708 H=5494536 W=2290 seeds=6 peak_keys=6888 attempts=4008597 heap_bytes=32851408 rss_KiB=286200 elapsed=0.362281 total=5.808541 committed=69
+70 3931207
+n=70 L=1890876 H=5822772 W=2376 seeds=6 peak_keys=7631 attempts=4867665 heap_bytes=34902256 rss_KiB=286200 elapsed=0.411259 total=6.219812 committed=70
+71 4161916
+n=71 L=2002875 H=6165495 W=2271 seeds=6 peak_keys=5842 attempts=3510672 heap_bytes=37046384 rss_KiB=286200 elapsed=0.360416 total=6.580239 committed=71
+72 4402697
+n=72 L=2119705 H=6523125 W=2674 seeds=6 peak_keys=11604 attempts=7674391 heap_bytes=39289352 rss_KiB=286200 elapsed=0.652607 total=7.232856 committed=72
+73 4653702
+n=73 L=2241648 H=6896088 W=2335 seeds=6 peak_keys=5830 attempts=3620410 heap_bytes=41632104 rss_KiB=286200 elapsed=0.400766 total=7.633632 committed=73
+74 4915355
+n=74 L=2368704 H=7284816 W=2750 seeds=6 peak_keys=11611 attempts=8630883 heap_bytes=44079128 rss_KiB=286200 elapsed=0.757409 total=8.391051 committed=74
+75 5187812
+n=75 L=2501163 H=7689747 W=2494 seeds=6 peak_keys=6917 attempts=4436736 heap_bytes=46634408 rss_KiB=286200 elapsed=0.486538 total=8.877600 committed=75
+76 5471510
+n=76 L=2639025 H=8111325 W=2719 seeds=6 peak_keys=9714 attempts=6804953 heap_bytes=49298344 rss_KiB=286200 elapsed=0.658245 total=9.535855 committed=76
+n=77 phase=frontier step=50 seeds=6 width=2562 peak_keys=6917 attempts=3218391 committed=76 elapsed=10.0 rss_KiB=286200
+77 5766604
+n=77 L=2782588 H=8550000 W=2562 seeds=6 peak_keys=6917 attempts=4578169 heap_bytes=52076376 rss_KiB=286200 elapsed=0.542859 total=10.078724 committed=77
+78 6073551
+n=78 L=2931852 H=9006228 W=2902 seeds=6 peak_keys=11632 attempts=9207269 heap_bytes=54969064 rss_KiB=286200 elapsed=0.880735 total=10.959471 committed=78
+79 6392504
+n=79 L=3087123 H=9480471 W=2771 seeds=6 peak_keys=8765 attempts=6494589 heap_bytes=57983520 rss_KiB=286200 elapsed=0.696513 total=11.655994 committed=79
+80 6723934
+n=80 L=3248401 H=9973197 W=2964 seeds=6 peak_keys=11424 attempts=8549074 heap_bytes=61119448 rss_KiB=286200 elapsed=0.904978 total=12.560982 committed=80
+81 7068000
+n=81 L=3416000 H=10484880 W=2698 seeds=6 peak_keys=6924 attempts=4857604 heap_bytes=64380824 rss_KiB=286200 elapsed=0.641124 total=13.202117 committed=81
+82 7425181
+n=82 L=3589920 H=11016000 W=3054 seeds=14 peak_keys=11640 attempts=9782777 heap_bytes=67771080 rss_KiB=286200 elapsed=1.139726 total=14.341854 committed=82
+n=83 phase=frontier step=14 seeds=14 width=3074 peak_keys=11367 attempts=1399221 committed=82 elapsed=15.0 rss_KiB=286200
+83 7795642
+n=83 L=3770483 H=11567043 W=3074 seeds=14 peak_keys=11367 attempts=9665830 heap_bytes=71293160 rss_KiB=286200 elapsed=1.176886 total=15.518750 committed=83
+84 8179874
+n=84 L=3957689 H=12138501 W=3130 seeds=14 peak_keys=11648 attempts=10069677 heap_bytes=74951872 rss_KiB=286200 elapsed=1.243537 total=16.762297 committed=84
+85 8578046
+n=85 L=4151868 H=12730872 W=2900 seeds=14 peak_keys=7697 attempts=5689016 heap_bytes=78749008 rss_KiB=286200 elapsed=0.964944 total=17.727250 committed=85
+86 8990662
+n=86 L=4353020 H=13344660 W=3206 seeds=14 peak_keys=11648 attempts=10362392 heap_bytes=82687432 rss_KiB=286200 elapsed=1.342419 total=19.069681 committed=86
+n=87 phase=frontier step=29 seeds=14 width=3222 peak_keys=11335 attempts=3450370 committed=86 elapsed=20.0 rss_KiB=286200
+87 9417893
+n=87 L=4561483 H=13980375 W=3222 seeds=14 peak_keys=11335 attempts=10189324 heap_bytes=86772760 rss_KiB=286200 elapsed=1.368670 total=20.438359 committed=87
+88 9860257
+n=88 L=4777257 H=14638533 W=3445 seeds=14 peak_keys=14824 attempts=13506631 heap_bytes=91008072 rss_KiB=286200 elapsed=1.742498 total=22.180868 committed=88
+89 10317928
+n=89 L=5000688 H=15319656 W=3296 seeds=14 peak_keys=11313 attempts=10445875 heap_bytes=95398432 rss_KiB=286200 elapsed=1.475392 total=23.656288 committed=89
+n=90 phase=frontier step=61 seeds=14 width=3358 peak_keys=11662 attempts=8090780 committed=89 elapsed=25.0 rss_KiB=286200
+90 10791434
+n=90 L=5231776 H=16024272 W=3358 seeds=14 peak_keys=11662 attempts=10936870 heap_bytes=99945768 rss_KiB=286200 elapsed=1.554633 total=25.210933 committed=90
+91 11280958
+n=91 L=5470875 H=16752915 W=3370 seeds=18 peak_keys=11308 attempts=10713471 heap_bytes=104655608 rss_KiB=286200 elapsed=1.635628 total=26.846573 committed=91
+92 11787034
+n=92 L=5717985 H=17506125 W=3605 seeds=18 peak_keys=14829 attempts=14230114 heap_bytes=109530016 rss_KiB=286200 elapsed=2.044244 total=28.890828 committed=92
+n=93 phase=frontier step=15 seeds=19 width=3454 peak_keys=11429 attempts=1542209 committed=92 elapsed=30.0 rss_KiB=286200
+93 12309854
+n=93 L=5973468 H=18284448 W=3454 seeds=19 peak_keys=11429 attempts=11112065 heap_bytes=114574104 rss_KiB=286200 elapsed=1.793077 total=30.683918 committed=93
+94 12849962
+n=94 L=6237324 H=19088436 W=4059 seeds=19 peak_keys=24200 attempts=25440373 heap_bytes=119790232 rss_KiB=286200 elapsed=3.334732 total=34.018660 committed=94
+n=95 phase=witness step=91 seeds=11 provisional_span=12828300 peak_keys=0 attempts=0 committed=94 elapsed=35.0 rss_KiB=286200
+95 13407552
+n=95 L=6509923 H=19918647 W=3518 seeds=19 peak_keys=11265 attempts=11234276 heap_bytes=125183728 rss_KiB=286200 elapsed=1.889975 total=35.908650 committed=95
+96 13983185
+n=96 L=6791265 H=20775645 W=4147 seeds=20 peak_keys=24217 attempts=26086492 heap_bytes=130756792 rss_KiB=286200 elapsed=3.518951 total=39.427614 committed=96
+n=97 phase=witness step=85 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=96 elapsed=40.0 rss_KiB=286200
+97 14577053
+n=97 L=7081728 H=21660000 W=3990 seeds=20 peak_keys=18879 attempts=19213576 heap_bytes=136515192 rss_KiB=286200 elapsed=2.909966 total=42.337591 committed=97
+98 15189734
+n=98 L=7381312 H=22572288 W=3917 seeds=20 peak_keys=16346 attempts=16889190 heap_bytes=142463552 rss_KiB=286200 elapsed=2.692736 total=45.030338 committed=98
+n=99 phase=witness step=0 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=98 elapsed=45.0 rss_KiB=286200
+99 15821424
+n=99 L=7690403 H=23513091 W=3877 seeds=21 peak_keys=14744 attempts=15417601 heap_bytes=148602288 rss_KiB=286200 elapsed=2.596793 total=47.627139 committed=99
+n=100 phase=frontier step=37 seeds=21 width=4323 peak_keys=24236 attempts=10409347 committed=99 elapsed=50.0 rss_KiB=286200
+100 16472710
+n=100 L=8009001 H=24482997 W=4323 seeds=21 peak_keys=24236 attempts=27374568 heap_bytes=154939128 rss_KiB=286200 elapsed=3.992465 total=51.619614 committed=100
+101 17143790
+n=101 L=8337500 H=25482600 W=3955 seeds=21 peak_keys=14700 attempts=15723972 heap_bytes=161474728 rss_KiB=286200 elapsed=2.763790 total=54.383413 committed=101
+n=102 phase=witness step=81 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=101 elapsed=55.1 rss_KiB=286200
+102 17835272
+n=102 L=8675900 H=26512500 W=4411 seeds=22 peak_keys=24247 attempts=28026638 heap_bytes=168217688 rss_KiB=286200 elapsed=4.259487 total=58.642909 committed=102
+n=103 phase=witness step=11 seeds=11 provisional_span=17859828 peak_keys=0 attempts=0 committed=102 elapsed=60.1 rss_KiB=286200
+103 18547346
+n=103 L=9024603 H=27573303 W=4242 seeds=22 peak_keys=18919 attempts=20620888 heap_bytes=175170152 rss_KiB=286200 elapsed=3.543412 total=62.186330 committed=103
+n=104 phase=frontier step=57 seeds=22 width=4276 peak_keys=18772 attempts=11921749 committed=103 elapsed=65.1 rss_KiB=286200
+104 19280641
+n=104 L=9383609 H=28665621 W=4276 seeds=22 peak_keys=18772 attempts=20665693 heap_bytes=182334480 rss_KiB=286200 elapsed=3.674309 total=65.860647 committed=104
+n=105 phase=frontier step=62 seeds=23 width=4738 peak_keys=30254 attempts=22706248 committed=104 elapsed=70.1 rss_KiB=286200
+105 20035348
+n=105 L=9753328 H=29790072 W=4738 seeds=23 peak_keys=30254 attempts=36138017 heap_bytes=189718648 rss_KiB=286200 elapsed=5.615805 total=71.476464 committed=105
+n=106 phase=frontier step=58 seeds=23 width=4587 peak_keys=24264 attempts=17060821 committed=105 elapsed=75.1 rss_KiB=286200
+106 20812105
+n=106 L=10133760 H=30947280 W=4587 seeds=23 peak_keys=24264 attempts=29324526 heap_bytes=197323288 rss_KiB=286200 elapsed=4.819241 total=76.295714 committed=106
+n=107 phase=frontier step=82 seeds=23 width=4410 peak_keys=18943 attempts=17708546 committed=106 elapsed=80.1 rss_KiB=286200
+107 21611113
+n=107 L=10525323 H=32137875 W=4410 seeds=23 peak_keys=18943 attempts=21552818 heap_bytes=205156728 rss_KiB=286200 elapsed=4.196007 total=80.491733 committed=107
+n=108 phase=frontier step=84 seeds=24 width=4675 peak_keys=24275 attempts=25302343 committed=107 elapsed=85.1 rss_KiB=286200
+108 22433012
+n=108 L=10928017 H=33362493 W=4675 seeds=24 peak_keys=24275 attempts=29966505 heap_bytes=213220872 rss_KiB=286200 elapsed=5.105874 total=85.597619 committed=108
+109 23278021
+n=109 L=11342268 H=34621776 W=4494 seeds=24 peak_keys=18949 attempts=22017590 heap_bytes=221520064 rss_KiB=286200 elapsed=4.385289 total=89.982918 committed=109
+n=110 phase=witness step=22 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=109 elapsed=90.1 rss_KiB=286200
+110 24146784
+n=110 L=11768076 H=35916372 W=4528 seeds=25 peak_keys=18819 attempts=22077074 heap_bytes=230058360 rss_KiB=286200 elapsed=4.695080 total=94.678009 committed=110
+n=111 phase=witness step=46 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=110 elapsed=95.1 rss_KiB=286200
+111 25039523
+n=111 L=12205875 H=37246935 W=4670 seeds=25 peak_keys=20981 attempts=24946653 heap_bytes=238840704 rss_KiB=286200 elapsed=5.241269 total=99.919290 committed=111
+n=112 phase=witness step=28 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=111 elapsed=100.1 rss_KiB=286200
+n=112 phase=frontier step=83 seeds=25 width=4839 peak_keys=24011 attempts=24710809 committed=111 elapsed=105.2 rss_KiB=286200
+112 25956897
+n=112 L=12655665 H=38614125 W=4839 seeds=25 peak_keys=24011 attempts=30870991 heap_bytes=247873728 rss_KiB=286200 elapsed=5.907361 total=105.826660 committed=112
+n=113 phase=frontier step=41 seeds=25 width=5106 peak_keys=30311 attempts=14680064 committed=112 elapsed=110.2 rss_KiB=286200
+113 26899135
+n=113 L=13117888 H=40018608 W=5106 seeds=25 peak_keys=30311 attempts=39387300 heap_bytes=257159000 rss_KiB=286200 elapsed=7.023286 total=112.849999 committed=113
+n=114 phase=witness step=85 seeds=10 provisional_span=27015897 peak_keys=0 attempts=0 committed=113 elapsed=115.2 rss_KiB=289564
+114 27866900
+n=114 L=13592544 H=41461056 W=4939 seeds=26 peak_keys=24282 attempts=31879112 heap_bytes=266702104 rss_KiB=289564 elapsed=6.097507 total=118.947517 committed=114
+n=115 phase=witness step=93 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=114 elapsed=120.2 rss_KiB=289564
+n=115 phase=frontier step=81 seeds=26 width=5188 peak_keys=30085 attempts=30033848 committed=114 elapsed=125.2 rss_KiB=295028
+115 28860431
+n=115 L=14080083 H=42942147 W=5188 seeds=26 peak_keys=30085 attempts=39788612 heap_bytes=276509360 rss_KiB=295028 elapsed=7.369890 total=126.317418 committed=115
+n=116 phase=frontier step=22 seeds=27 width=5242 peak_keys=30275 attempts=7006631 committed=115 elapsed=130.3 rss_KiB=305196
+116 29880402
+n=116 L=14580505 H=44462565 W=5242 seeds=27 peak_keys=30275 attempts=40476271 heap_bytes=286585336 rss_KiB=305196 elapsed=7.636823 total=133.954253 committed=116
+n=117 phase=witness step=93 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=116 elapsed=135.3 rss_KiB=305196
+n=117 phase=frontier step=74 seeds=27 width=5290 peak_keys=30346 attempts=27553814 committed=116 elapsed=140.3 rss_KiB=316196
+117 30927053
+n=117 L=15094268 H=46023000 W=5290 seeds=27 peak_keys=30346 attempts=41048526 heap_bytes=296937312 rss_KiB=316196 elapsed=7.836314 total=141.790579 committed=117
+n=118 phase=frontier step=6 seeds=27 width=5207 peak_keys=22029 attempts=640966 committed=117 elapsed=145.3 rss_KiB=333136
+118 32001073
+n=118 L=15621372 H=47624148 W=5207 seeds=27 peak_keys=26828 attempts=36581246 heap_bytes=307565504 rss_KiB=333136 elapsed=7.328081 total=149.118672 committed=118
+n=119 phase=witness step=81 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=118 elapsed=150.3 rss_KiB=333136
+n=119 phase=frontier step=63 seeds=28 width=5368 peak_keys=30041 attempts=23068672 committed=118 elapsed=155.3 rss_KiB=340980
+119 33102701
+n=119 L=16162283 H=49266711 W=5368 seeds=28 peak_keys=30041 attempts=41292975 heap_bytes=318478808 rss_KiB=340980 elapsed=8.251857 total=157.370541 committed=119
+n=120 phase=witness step=86 seeds=9 provisional_span=33285288 peak_keys=0 attempts=0 committed=119 elapsed=160.3 rss_KiB=347256
+120 34232646
+n=120 L=16717001 H=50951397 W=5297 seeds=28 peak_keys=26833 attempts=37293336 heap_bytes=329678832 rss_KiB=347256 elapsed=7.757721 total=165.128272 committed=120
+n=121 phase=witness step=22 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=120 elapsed=165.3 rss_KiB=347256
+n=121 phase=frontier step=33 seeds=28 width=5458 peak_keys=30008 attempts=11248264 committed=120 elapsed=170.4 rss_KiB=370024
+121 35391145
+n=121 L=17286000 H=52678920 W=5458 seeds=28 peak_keys=30008 attempts=42027737 heap_bytes=341172840 rss_KiB=370024 elapsed=8.953520 total=174.081801 committed=121
+n=122 phase=witness step=81 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=121 elapsed=175.4 rss_KiB=370024
+n=122 phase=frontier step=40 seeds=29 width=5749 peak_keys=37785 attempts=19135996 committed=121 elapsed=180.4 rss_KiB=384656
+122 36578921
+n=122 L=17869280 H=54450000 W=5749 seeds=29 peak_keys=37785 attempts=57906451 heap_bytes=352965912 rss_KiB=384656 elapsed=10.693029 total=184.774842 committed=122
+n=123 phase=witness step=44 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=122 elapsed=185.4 rss_KiB=384656
+n=123 phase=frontier step=27 seeds=29 width=5797 peak_keys=37798 attempts=12168023 committed=122 elapsed=190.4 rss_KiB=394940
+n=123 phase=frontier step=108 seeds=29 width=5797 peak_keys=37798 attempts=55435942 committed=122 elapsed=195.5 rss_KiB=394940
+123 37796217
+n=123 L=18467323 H=56265363 W=5797 seeds=29 peak_keys=37798 attempts=58505832 heap_bytes=365061816 rss_KiB=394940 elapsed=11.098352 total=195.873204 committed=123
+n=124 phase=frontier step=4 seeds=29 width=5843 peak_keys=11764 attempts=135750 committed=123 elapsed=200.5 rss_KiB=399840
+n=124 phase=frontier step=83 seeds=29 width=5843 peak_keys=37747 attempts=42090886 committed=123 elapsed=205.5 rss_KiB=399840
+124 39043764
+n=124 L=19080129 H=58125741 W=5843 seeds=29 peak_keys=37747 attempts=58926212 heap_bytes=377465736 rss_KiB=399840 elapsed=11.669365 total=207.542581 committed=124
+n=125 phase=witness step=100 seeds=4 provisional_span=39289389 peak_keys=0 attempts=0 committed=124 elapsed=210.5 rss_KiB=421380
+n=125 phase=frontier step=70 seeds=30 width=5658 peak_keys=30359 attempts=25983864 committed=124 elapsed=215.5 rss_KiB=421380
+125 40321811
+n=125 L=19708188 H=60031872 W=5658 seeds=30 peak_keys=30359 attempts=44157816 heap_bytes=390183472 rss_KiB=421380 elapsed=10.185914 total=217.728503 committed=125
+n=126 phase=witness step=91 seeds=2 provisional_span=0 peak_keys=0 attempts=0 committed=125 elapsed=220.5 rss_KiB=432664
+n=126 phase=frontier step=60 seeds=30 width=5806 peak_keys=33608 attempts=26601892 committed=125 elapsed=225.5 rss_KiB=432664
+126 41631101
+n=126 L=20351500 H=61984500 W=5806 seeds=30 peak_keys=33608 attempts=53389145 heap_bytes=403223568 rss_KiB=432664 elapsed=10.840011 total=228.568525 committed=126
+n=127 phase=witness step=100 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=126 elapsed=230.5 rss_KiB=432664
+n=127 phase=frontier step=46 seeds=30 width=5740 peak_keys=30177 attempts=16777216 committed=126 elapsed=235.6 rss_KiB=446968
+127 42971887
+n=127 L=21010563 H=63984375 W=5740 seeds=30 peak_keys=30177 attempts=44692440 heap_bytes=416584736 rss_KiB=446968 elapsed=10.292423 total=238.860960 committed=127
+n=128 phase=witness step=89 seeds=1 provisional_span=0 peak_keys=0 attempts=0 committed=127 elapsed=240.6 rss_KiB=446968
+n=128 phase=frontier step=37 seeds=31 width=5782 peak_keys=30102 attempts=12871288 committed=127 elapsed=245.6 rss_KiB=456084
+128 44344925
+n=128 L=21685377 H=66032253 W=5782 seeds=31 peak_keys=30102 attempts=44966962 heap_bytes=430277912 rss_KiB=456084 elapsed=10.546439 total=249.407410 committed=128
+COMPLETE target=128 committed=128 elapsed=249.407432
+METRICS child_cpu_s=248.807 maxrss_KiB=456084
+END 0 249.410427 128 7732997d45116adc6be5997b1de7613544b937f691cf6d70f1ed4c7f0f4715b8
